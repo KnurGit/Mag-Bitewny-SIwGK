@@ -6,7 +6,7 @@ using UnityEngine.InputSystem; // <-- 1. Dodaj ten using
 public class SimulationManager : MonoBehaviour
 {
     [Header("Ustawienia Odradzania")]
-    [Tooltip("Czas w sekundach przed zresetowaniem manekinów po ich pokonaniu")]
+    [Tooltip("Czas w sekundach przed zresetowaniem manekinï¿½w po ich pokonaniu")]
     [SerializeField] private float resetDelay = 1.5f;
 
     private List<TargetDummy> allDummies = new List<TargetDummy>();
@@ -29,7 +29,7 @@ public class SimulationManager : MonoBehaviour
 
     private void Update()
     {
-        // 2. Obs³uga klawisza R w nowym Input Systemie
+        // 2. Obsï¿½uga klawisza R w nowym Input Systemie
         if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
         {
             ResetSimulation();
@@ -79,6 +79,12 @@ public class SimulationManager : MonoBehaviour
             }
         }
 
-        Debug.Log("<color=green>[SYMULACJA]</color> Przywrócono stan pocz¹tkowy manekinów.");
+        Debug.Log("<color=green>[SYMULACJA]</color> Przywrï¿½cono stan poczï¿½tkowy manekinï¿½w.");
+    }
+
+    public void RegisterDummy(TargetDummy dummy)
+    {
+        if (dummy != null && !allDummies.Contains(dummy))
+            allDummies.Add(dummy);
     }
 }

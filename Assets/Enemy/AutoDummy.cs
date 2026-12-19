@@ -25,7 +25,7 @@ public class AutoDummyUI : MonoBehaviour
         }
     }
 
-    private void SetupUIForDummy(TargetDummy dummy)
+    public void SetupUIForDummy(TargetDummy dummy)
     {
         // 1. Obiekt Canvas
         GameObject canvasGo = new GameObject("HealthBarCanvas");
